@@ -46,4 +46,8 @@ public class Coffee implements MenuItem {
     public BigDecimal getPrice() {
         return basePrice.multiply(size.getPriceMultiplier()).setScale(2, RoundingMode.HALF_UP);
     }
+
+    public Coffee withSize(Size newSize) {
+        return new Coffee(id, name, description, basePrice, newSize);
+    }
 }

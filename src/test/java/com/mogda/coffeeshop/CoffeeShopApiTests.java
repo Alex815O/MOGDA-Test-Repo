@@ -81,6 +81,20 @@ class CoffeeShopApiTests {
     }
 
     @Test
+    void orderWithSizeOverrideUsesAdjustedPrice() throws Exception {
+        String body = """
+                {"items": [{"menuItemId": "coffee-espresso", "quantity": 2, "size": "SMALL"}]}
+                """;
+
+        mockMvc.perform(post("/api/orders")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.items[0].unitPrice").value(2.25))
+                .andExpect(jsonPath("$.total").value(4.50));
+    }
+
+    @Test
     void emptyOrderReturns400() throws Exception {
         mockMvc.perform(post("/api/orders")
                         .contentType(MediaType.APPLICATION_JSON)

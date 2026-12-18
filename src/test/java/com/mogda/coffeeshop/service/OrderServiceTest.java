@@ -2,6 +2,7 @@ package com.mogda.coffeeshop.service;
 
 import com.mogda.coffeeshop.domain.Order;
 import com.mogda.coffeeshop.domain.OrderStatus;
+import com.mogda.coffeeshop.domain.Size;
 import com.mogda.coffeeshop.dto.OrderItemRequest;
 import com.mogda.coffeeshop.dto.OrderRequest;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,6 +34,23 @@ class OrderServiceTest {
         assertThat(order.getStatus()).isEqualTo(OrderStatus.RECEIVED);
         assertThat(order.getItems()).hasSize(2);
         assertThat(order.getTotal()).isEqualByComparingTo(new BigDecimal("10.40"));
+    }
+
+    @Test
+    void placeOrderAppliesSizeOverrideForCoffee() {
+        Order order = orderService.placeOrder(new OrderRequest(List.of(
+                new OrderItemRequest("coffee-latte", 1, Size.LARGE)
+        )));
+
+        assertThat(order.getItems().get(0).getUnitPrice()).isEqualByComparingTo(new BigDecimal("4.75"));
+        assertThat(order.getTotal()).isEqualByComparingTo(new BigDecimal("4.75"));
+    }
+
+    @Test
+    void placeOrderRejectsSizeOverrideForNonCoffee() {
+        assertThatThrownBy(() -> orderService.placeOrder(new OrderRequest(List.of(
+                new OrderItemRequest("pastry-croissant", 1, Size.LARGE)
+        )))).isInstanceOf(InvalidOrderException.class);
     }
 
     @Test

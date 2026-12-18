@@ -1,5 +1,6 @@
 package com.mogda.coffeeshop.service;
 
+import com.mogda.coffeeshop.domain.Coffee;
 import com.mogda.coffeeshop.domain.MenuItem;
 import com.mogda.coffeeshop.domain.Order;
 import com.mogda.coffeeshop.domain.OrderItem;
@@ -61,6 +62,12 @@ public class OrderService {
             throw new InvalidOrderException("Quantity must be at least 1 for item: " + itemRequest.menuItemId());
         }
         MenuItem menuItem = menuService.getById(itemRequest.menuItemId());
+        if (itemRequest.size() != null) {
+            if (!(menuItem instanceof Coffee coffee)) {
+                throw new InvalidOrderException("Only coffee can be ordered in a different size: " + itemRequest.menuItemId());
+            }
+            menuItem = coffee.withSize(itemRequest.size());
+        }
         return new OrderItem(menuItem, itemRequest.quantity());
     }
 

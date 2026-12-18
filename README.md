@@ -20,7 +20,7 @@ mvn spring-boot:run      # start the API on http://localhost:8080
 | GET | `/api/menu/{id}` | Get one menu item (404 if unknown) |
 | GET | `/api/orders` | List all orders |
 | GET | `/api/orders/{id}` | Get one order (404 if unknown) |
-| POST | `/api/orders` | Place an order, returns 201 with the created order |
+| POST | `/api/orders` | Place an order, returns 201 with the created order. Coffee items accept an optional `size` (`SMALL`/`MEDIUM`/`LARGE`) in each item, which adjusts the price |
 | POST | `/api/orders/{id}/cancel` | Cancel an order (409 if already ready/completed/cancelled) |
 
 ### Example
@@ -29,6 +29,6 @@ mvn spring-boot:run      # start the API on http://localhost:8080
 curl http://localhost:8080/api/menu
 curl -X POST http://localhost:8080/api/orders \
   -H 'Content-Type: application/json' \
-  -d '{"items": [{"menuItemId": "coffee-latte", "quantity": 2}, {"menuItemId": "pastry-croissant", "quantity": 1}]}'
+  -d '{"items": [{"menuItemId": "coffee-latte", "quantity": 2, "size": "LARGE"}, {"menuItemId": "pastry-croissant", "quantity": 1}]}'
 ```
 
