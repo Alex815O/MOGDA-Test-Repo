@@ -29,7 +29,7 @@ class CoffeeShopApiTests {
     void menuListsAllItems() throws Exception {
         mockMvc.perform(get("/api/menu"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(6))
+                .andExpect(jsonPath("$.length()").value(4))
                 .andExpect(jsonPath("$[0].id").exists())
                 .andExpect(jsonPath("$[0].name").exists())
                 .andExpect(jsonPath("$[0].price").exists());
@@ -53,7 +53,7 @@ class CoffeeShopApiTests {
     @Test
     void fullOrderLifecycle() throws Exception {
         String body = """
-                {"items": [{"menuItemId": "coffee-mocha", "quantity": 1}, {"menuItemId": "pastry-muffin", "quantity": 2}]}
+                {"items": [{"menuItemId": "coffee-mocha", "quantity": 1}, {"menuItemId": "coffee-espresso", "quantity": 2}]}
                 """;
 
         MvcResult created = mockMvc.perform(post("/api/orders")
@@ -62,7 +62,7 @@ class CoffeeShopApiTests {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value(org.hamcrest.Matchers.startsWith("ORD-")))
                 .andExpect(jsonPath("$.status").value("RECEIVED"))
-                .andExpect(jsonPath("$.total").value(11.40))
+                .andExpect(jsonPath("$.total").value(9.50))
                 .andReturn();
 
         String orderId = objectMapper.readTree(created.getResponse().getContentAsString()).get("id").asText();

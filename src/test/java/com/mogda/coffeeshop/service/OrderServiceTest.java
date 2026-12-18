@@ -27,13 +27,13 @@ class OrderServiceTest {
     void placeOrderComputesTotalFromMenuPrices() {
         Order order = orderService.placeOrder(new OrderRequest(List.of(
                 new OrderItemRequest("coffee-latte", 2),
-                new OrderItemRequest("pastry-croissant", 1)
+                new OrderItemRequest("coffee-espresso", 1)
         )));
 
         assertThat(order.getId()).startsWith("ORD-");
         assertThat(order.getStatus()).isEqualTo(OrderStatus.RECEIVED);
         assertThat(order.getItems()).hasSize(2);
-        assertThat(order.getTotal()).isEqualByComparingTo(new BigDecimal("10.40"));
+        assertThat(order.getTotal()).isEqualByComparingTo(new BigDecimal("9.85"));
     }
 
     @Test
@@ -44,13 +44,6 @@ class OrderServiceTest {
 
         assertThat(order.getItems().get(0).getUnitPrice()).isEqualByComparingTo(new BigDecimal("4.75"));
         assertThat(order.getTotal()).isEqualByComparingTo(new BigDecimal("4.75"));
-    }
-
-    @Test
-    void placeOrderRejectsSizeOverrideForNonCoffee() {
-        assertThatThrownBy(() -> orderService.placeOrder(new OrderRequest(List.of(
-                new OrderItemRequest("pastry-croissant", 1, Size.LARGE)
-        )))).isInstanceOf(InvalidOrderException.class);
     }
 
     @Test
